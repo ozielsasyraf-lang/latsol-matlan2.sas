@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paket Soal Matematika Lanjut Kelas XI — TKA Ready</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f6fb; color: #1f2937; line-height: 1.6; }
+header { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; padding: 22px 20px 16px; text-align: center; }
+header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+header p { opacity: .9; font-size: .85rem; }
+.progress-bar { max-width: 500px; margin: 12px auto 0; background: rgba(255,255,255,.25); border-radius: 99px; padding: 4px; }
+.progress-fill { height: 10px; background: #fbbf24; border-radius: 99px; transition: width .3s; width: 0%; }
+#progress-text { margin-top: 6px; font-size: .9rem; font-weight: 600; }
+nav.tabs { display: flex; gap: 4px; background: #fff; padding: 10px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.05); overflow-x: auto; }
+nav.tabs button { flex: 1; min-width: 130px; padding: 10px 14px; border: none; border-radius: 10px; background: #eef2ff; color: #4338ca; font-weight: 600; cursor: pointer; transition: .2s; font-family: inherit; font-size: .88rem; }
+nav.tabs button.active { background: #4f46e5; color: #fff; }
+nav.tabs button:hover { background: #c7d2fe; }
+nav.tabs button.active:hover { background: #4338ca; }
+main { max-width: 900px; margin: 18px auto; padding: 0 14px 120px; }
+section.panel { display: none; }
+section.panel.active { display: block; }
+.card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06); border-left: 5px solid #6366f1; }
+.card.tka { border-left-color: #f59e0b; background: linear-gradient(180deg,#fffbeb,#fff); }
+.q-header { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.q-num { font-weight: 700; color: #4f46e5; font-size: 1rem; }
+.badge { padding: 2px 9px; border-radius: 99px; font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+.badge-tka { background: #f59e0b; color: #fff; }
+.badge-level { background: #dbeafe; color: #1e40af; }
+.badge-subject { background: #e0e7ff; color: #3730a3; }
+.q-text { font-size: .98rem; margin-bottom: 14px; color: #111827; }
+.q-text table { border-collapse: collapse; margin: 8px 0; }
+.q-text td, .q-text th { border: 1px solid #cbd5e1; padding: 4px 10px; text-align: center; font-size: .85rem; }
+.q-text code { background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-family: inherit; }
+.options { display: grid; gap: 7px; }
+.option { display: flex; text-align: left; padding: 10px 13px; border: 2px solid #e5e7eb; border-radius: 10px; background: #fff; cursor: pointer; font-size: .93rem; transition: .15s; font-family: inherit; color: #111827; }
+.option:hover { border-color: #a5b4fc; background: #f5f3ff; }
+.option.selected { border-color: #4f46e5; background: #eef2ff; }
+.option.correct { border-color: #10b981; background: #d1fae5; }
+.option.wrong { border-color: #ef4444; background: #fee2e2; }
+.opt-label { font-weight: 700; margin-right: 8px; color: #4f46e5; }
+.bs-buttons { display: flex; gap: 10px; }
+.bs-btn { flex: 1; padding: 12px; border: 2px solid #e5e7eb; border-radius: 10px; background: #fff; cursor: pointer; font-weight: 600; font-size: .95rem; transition: .15s; font-family: inherit; color: #111827; }
+.bs-btn:hover { border-color: #a5b4fc; }
+.bs-btn.selected { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+.bs-btn.correct { background: #10b981; color: #fff; border-color: #10b981; }
+.bs-btn.wrong { background: #ef4444; color: #fff; border-color: #ef4444; }
+textarea { width: 100%; padding: 11px; border: 2px solid #e5e7eb; border-radius: 10px; font-family: inherit; font-size: .93rem; resize: vertical; min-height: 80px; }
+textarea:focus { outline: none; border-color: #4f46e5; }
+.explain { margin-top: 12px; padding: 12px; background: #f0f9ff; border-left: 4px solid #0ea5e9; border-radius: 8px; font-size: .9rem; display: none; }
+.explain.show { display: block; }
+.explain strong { color: #0369a1; }
+.status-icon { font-weight: 700; font-size: 1.1rem; margin-left: 6px; }
+.status-icon.ok { color: #10b981; }
+.status-icon.no { color: #ef4444; }
+#controls { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,.1); display: flex; gap: 8px; justify-content: center; z-index: 20; flex-wrap: wrap; }
+#controls button { padding: 10px 18px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: .88rem; font-family: inherit; transition: .15s; }
+.btn-primary { background: #4f46e5; color: #fff; }
+.btn-primary:hover { background: #4338ca; }
+.btn-secondary { background: #f59e0b; color: #fff; }
+.btn-secondary:hover { background: #d97706; }
+.btn-danger { background: #ef4444; color: #fff; }
+.btn-danger:hover { background: #dc2626; }
+#scoreboard { background: linear-gradient(135deg,#10b981,#059669); color: #fff; padding: 18px; border-radius: 14px; margin-bottom: 16px; display: none; }
+#scoreboard.show { display: block; }
+#scoreboard h2 { font-size: 1.2rem; margin-bottom: 8px; }
+#scoreboard .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 8px; margin-top: 10px; }
+.score-item { background: rgba(255,255,255,.2); padding: 8px 12px; border-radius: 10px; }
+.score-item .label { font-size: .75rem; opacity: .9; }
+.score-item .val { font-size: 1.2rem; font-weight: 700; }
+@media (max-width: 600px) {
+  header h1 { font-size: 1.15rem; }
+  .card { padding: 13px; }
+  #controls button { padding: 9px 12px; font-size: .8rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📐 Paket Soal Matematika Lanjut Kelas XI</h1>
+  <p>Polinomial · Matriks · Aturan Sinus–Cosinus · Luas Segitiga</p>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <div id="progress-text">Terjawab: 0 / 90</div>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="active" data-tab="pg" role="tab">Pilihan Ganda (45)</button>
+  <button data-tab="bs" role="tab">Benar/Salah (30)</button>
+  <button data-tab="esai" role="tab">Esai (15)</button>
+</nav>
+<main>
+  <div id="scoreboard" role="status" aria-live="polite"></div>
+  <section class="panel active" id="pg"><div id="pg-list"></div></section>
+  <section class="panel" id="bs"><div id="bs-list"></div></section>
+  <section class="panel" id="esai"><div id="esai-list"></div></section>
+</main>
+<div id="controls">
+  <button class="btn-primary" onclick="checkAnswers()">✓ Cek Jawaban</button>
+  <button class="btn-secondary" onclick="toggleExplanations()">💡 Tampilkan Pembahasan</button>
+  <button class="btn-danger" onclick="resetAll()">↻ Reset</button>
+</div>
+
+<script>
+const questions = {
+  pg: [
+    { id:1, s:'Polinomial', lv:'C3', tka:false, q:'Diketahui P(x) = 2x³ − 5x² + 4x − 3. Nilai P(2) adalah ...', o:['-1','0','1','2'], a:2, e:'P(2) = 2(8) − 5(4) + 4(2) − 3 = 16 − 20 + 8 − 3 = 1.' },
+    { id:2, s:'Polinomial', lv:'C4', tka:false, q:'Sisa pembagian x³ − 3x² + 4x − 5 oleh (x − 2) adalah ...', o:['-2','-1','0','1'], a:1, e:'Teorema sisa: P(2) = 8 − 12 + 8 − 5 = −1.' },
+    { id:3, s:'Polinomial', lv:'C4', tka:false, q:'Sisa pembagian 2x³ + x² − 3x + 4 oleh (x + 1) adalah ...', o:['4','5','6','8'], a:2, e:'P(−1) = 2(−1) + 1 + 3 + 4 = −2 + 1 + 3 + 4 = 6.' },
+    { id:4, s:'Polinomial', lv:'C4', tka:false, q:'Salah satu faktor dari x³ − 6x² + 11x − 6 adalah ...', o:['x + 1','x − 1','x + 2','x − 4'], a:1, e:'Akar: x=1 (1−6+11−6=0), x=2, x=3. Faktor: (x−1)(x−2)(x−3). Pilihan benar: x − 1.' },
+    { id:5, s:'Polinomial', lv:'C4', tka:false, q:'Jika (x − 2) adalah faktor dari P(x) = x³ + ax² − 5x + 6, nilai a adalah ...', o:['-2','-1','1','2'], a:1, e:'P(2)=0 → 8 + 4a − 10 + 6 = 0 → 4a = −4 → a = −1.' },
+    { id:6, s:'Polinomial', lv:'C4', tka:false, q:'Akar-akar x³ − 6x² + 11x − 6 = 0 adalah x₁, x₂, x₃. Nilai x₁ + x₂ + x₃ adalah ...', o:['-6','-3','3','6'], a:3, e:'Vieta: x₁+x₂+x₃ = −b/a = 6/1 = 6.' },
+    { id:7, s:'Polinomial', lv:'C4', tka:false, q:'Akar-akar x³ − 4x² + x + 6 = 0 adalah x₁, x₂, x₃. Nilai x₁·x₂·x₃ adalah ...', o:['-6','-1','1','6'], a:0, e:'Vieta: x₁x₂x₃ = −d/a = −6/1 = −6.' },
+    { id:8, s:'Polinomial', lv:'C4', tka:false, q:'Diketahui x³ − 2x² − 5x + 6 = 0 dengan akar x₁, x₂, x₃. Nilai x₁x₂ + x₁x₃ + x₂x₃ adalah ...', o:['-5','-2','2','5'], a:0, e:'Vieta: x₁x₂ + x₁x₃ + x₂x₃ = c/a = −5/1 = −5.' },
+    { id:9, s:'Polinomial', lv:'C3', tka:false, q:'Hasil (2x − 3)(x² + x − 2) adalah ...', o:['2x³ − x² − 7x + 6','2x³ + x² − 7x + 6','2x³ − x² − 7x − 6','2x³ − 5x² − 7x + 6'], a:0, e:'2x(x²+x−2) − 3(x²+x−2) = 2x³+2x²−4x − 3x²−3x+6 = 2x³ − x² − 7x + 6.' },
+    { id:10, s:'Polinomial', lv:'C4', tka:true, q:'Seorang pengrajin membuat kotak dengan volume V(x) = 2x³ − 5x² + 4x − 3 cm³ dengan x panjang kotak (cm). Jika panjang kotak 3 cm, volumenya adalah ...', o:['12 cm³','15 cm³','18 cm³','21 cm³'], a:2, e:'V(3) = 2(27) − 5(9) + 4(3) − 3 = 54 − 45 + 12 − 3 = 18 cm³.' },
+    { id:11, s:'Polinomial', lv:'C3', tka:false, q:'Diketahui P(x) = x³ − 3x² + 2x − 5. Nilai P(−1) + P(2) adalah ...', o:['-16','-8','8','16'], a:0, e:'P(−1) = −1−3−2−5 = −11; P(2) = 8−12+4−5 = −5. Jumlah = −16.' },
+
+    { id:12, s:'Matriks', lv:'C3', tka:false, q:'A = [[2,1],[3,4]], B = [[1,0],[2,1]]. Hasil A·B adalah ...', o:['[[4,1],[11,4]]','[[4,3],[11,4]]','[[3,1],[11,4]]','[[4,1],[10,4]]'], a:0, e:'Baris 1: [2·1+1·2, 2·0+1·1] = [4,1]. Baris 2: [3·1+4·2, 3·0+4·1] = [11,4].' },
+    { id:13, s:'Matriks', lv:'C3', tka:false, q:'Determinan matriks [[3,2],[5,4]] adalah ...', o:['2','-2','22','12'], a:0, e:'det = 3·4 − 2·5 = 12 − 10 = 2.' },
+    { id:14, s:'Matriks', lv:'C3', tka:false, q:'Invers matriks [[2,1],[5,3]] adalah ...', o:['[[3,-1],[-5,2]]','[[3,1],[5,2]]','[[2,-1],[-5,3]]','[[-3,1],[5,-2]]'], a:0, e:'det = 6−5 = 1. Invers = 1/1 · [[3,−1],[−5,2]] = [[3,−1],[−5,2]].' },
+    { id:15, s:'Matriks', lv:'C4', tka:false, q:'Determinan matriks [[1,2,3],[4,5,6],[7,8,10]] adalah ...', o:['-3','0','3','6'], a:0, e:'Ekspansi baris 1: 1(50−48) − 2(40−42) + 3(32−35) = 2 + 4 − 9 = −3.' },
+    { id:16, s:'Matriks', lv:'C4', tka:true, q:'Toko buku: 3 buku A + 2 buku B = Rp130.000; 2 buku A + 5 buku B = Rp160.000. Harga 1 buku A adalah ...', o:['Rp20.000','Rp25.000','Rp30.000','Rp35.000'], a:2, e:'3A+2B=130, 2A+5B=160. ×5 dan ×2: 15A+10B=650, 4A+10B=320. Selisih: 11A=330 → A=30 (ribu).' },
+    { id:17, s:'Matriks', lv:'C4', tka:false, q:'Diketahui A = [[2,3],[1,2]]. Invers A adalah ...', o:['[[2,-3],[-1,2]]','[[2,3],[1,2]]','[[-2,3],[1,-2]]','[[2,-3],[1,2]]'], a:0, e:'det = 4−3 = 1. A⁻¹ = [[2,−3],[−1,2]].' },
+    { id:18, s:'Matriks', lv:'C4', tka:false, q:'A = [[2,1],[3,4]], B = [[1,2],[3,4]]. Nilai det(A + B) adalah ...', o:['2','4','6','8'], a:2, e:'A+B = [[3,3],[6,8]], det = 3·8 − 3·6 = 24 − 18 = 6.' },
+    { id:19, s:'Matriks', lv:'C4', tka:false, q:'Jika A = [[x,2],[3,4]] dan det(A) = 2, nilai x adalah ...', o:['1','2','3','4'], a:1, e:'4x − 6 = 2 → 4x = 8 → x = 2.' },
+    { id:20, s:'Matriks', lv:'C4', tka:false, q:'Sistem 2x + y = 5 dan 3x + 2y = 8. Nilai x + y adalah ...', o:['2','3','4','5'], a:1, e:'y = 5−2x → 3x + 2(5−2x) = 8 → −x = −2 → x=2, y=1. x+y = 3.' },
+    { id:21, s:'Matriks', lv:'C4', tka:false, q:'A = [[1,2],[3,4]], B = [[2,0],[1,3]]. Hasil (A·B)ᵀ adalah ...', o:['[[4,10],[6,12]]','[[4,6],[10,12]]','[[2,6],[10,12]]','[[4,10],[6,14]]'], a:0, e:'A·B = [[4,6],[10,12]], transpos = [[4,10],[6,12]].' },
+    { id:22, s:'Matriks', lv:'C4', tka:false, q:'Jika [[a,1],[2,3]] · [[1],[2]] = [[5],[8]], nilai a adalah ...', o:['1','2','3','4'], a:2, e:'Baris 1: a + 2 = 5 → a = 3. Cek baris 2: 2+6 = 8 ✓.' },
+    { id:23, s:'Matriks', lv:'C4', tka:true, q:'Penjualan mingguan Toko A: <table><tr><th>Minggu</th><th>Barang X</th><th>Barang Y</th></tr><tr><td>1</td><td>4</td><td>2</td></tr><tr><td>2</td><td>3</td><td>5</td></tr></table>Harga X = Rp10.000, Y = Rp5.000. Pendapatan minggu ke-2 adalah ...', o:['Rp45.000','Rp50.000','Rp55.000','Rp60.000'], a:2, e:'Minggu 2: 3(10.000) + 5(5.000) = 30.000 + 25.000 = Rp55.000.' },
+
+    { id:24, s:'Aturan Sinus–Cosinus', lv:'C3', tka:false, q:'Segitiga ABC, a = 6, ∠A = 30°, ∠B = 45°. Panjang b adalah ...', o:['3√2','6√2','3√3','6√3'], a:1, e:'b/sin45° = 6/sin30° → b = 6·(√2/2)/(1/2) = 6√2.' },
+    { id:25, s:'Aturan Sinus–Cosinus', lv:'C3', tka:false, q:'Segitiga dengan a = 5, b = 8, ∠C = 60°. Panjang c adalah ...', o:['6','7','8','9'], a:1, e:'c² = 25+64−2·5·8·½ = 89−40 = 49 → c = 7.' },
+    { id:26, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Segitiga dengan sisi a = 7, b = 8, c = 9. Nilai cos A adalah ...', o:['1/2','2/3','3/4','4/5'], a:1, e:'cos A = (64+81−49)/(2·8·9) = 96/144 = 2/3.' },
+    { id:27, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Segitiga dengan sisi 5, 6, 7. Nilai cosinus sudut terbesar (di hadapan sisi 7) adalah ...', o:['1/5','1/4','1/3','1/2'], a:0, e:'cos = (25+36−49)/(2·5·6) = 12/60 = 1/5.' },
+    { id:28, s:'Aturan Sinus–Cosinus', lv:'C3', tka:false, q:'Segitiga ABC, a = 10, ∠A = 30°, ∠B = 60°. Panjang c adalah ...', o:['10','10√3','20','20√3'], a:2, e:'∠C = 90°. c/sin90° = 10/sin30° → c = 10/(½) = 20.' },
+    { id:29, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Nilai sin 75° adalah ...', o:['(√6−√2)/4','(√6+√2)/4','(√3+1)/4','(√3−1)/4'], a:1, e:'sin75° = sin(45+30) = sin45cos30 + cos45sin30 = (√6+√2)/4.' },
+    { id:30, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Nilai cos 15° adalah ...', o:['(√6−√2)/4','(√6+√2)/4','(√3+1)/4','(√2+1)/4'], a:1, e:'cos15° = cos(45−30) = cos45cos30 + sin45sin30 = (√6+√2)/4.' },
+    { id:31, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Segitiga dengan a = 4, b = 6, c = 8. Nilai cos B adalah ...', o:['11/16','9/16','7/16','5/16'], a:0, e:'cos B = (a²+c²−b²)/(2ac) = (16+64−36)/64 = 44/64 = 11/16.' },
+    { id:32, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Jika sin A = 3/5, A lancip, maka sin 2A adalah ...', o:['6/25','12/25','24/25','25/24'], a:2, e:'cos A = 4/5. sin2A = 2·(3/5)·(4/5) = 24/25.' },
+    { id:33, s:'Aturan Sinus–Cosinus', lv:'C4', tka:true, q:'Sebuah drone bergerak dari titik A sejauh 8 m ke arah 045°, lalu 15 m ke arah 105°. Jarak titik A ke posisi akhir drone adalah ...', o:['11 m','12 m','13 m','14 m'], a:2, e:'Sudut antara = 60°. d² = 64+225−2·8·15·½ = 289−120 = 169 → d = 13 m.' },
+    { id:34, s:'Aturan Sinus–Cosinus', lv:'C4', tka:true, q:'Dua jalan berpotongan dengan sudut 60°. Rumah Budi 8 m dari persimpangan di jalan pertama; rumah Andi 15 m dari persimpangan di jalan kedua. Jarak kedua rumah adalah ...', o:['11 m','12 m','13 m','14 m'], a:2, e:'d² = 64+225−2·8·15·½ = 289−120 = 169 → d = 13 m.' },
+
+    { id:35, s:'Luas Segitiga', lv:'C3', tka:false, q:'Segitiga dengan sisi a = 6, b = 8, ∠C = 30°. Luasnya adalah ...', o:['12','16','20','24'], a:0, e:'L = ½·6·8·sin30° = 24·½ = 12.' },
+    { id:36, s:'Luas Segitiga', lv:'C3', tka:false, q:'Luas segitiga dengan panjang sisi 3, 4, dan 5 adalah ...', o:['6','10','12','15'], a:0, e:'s = 6. L = √(6·3·2·1) = √36 = 6.' },
+    { id:37, s:'Luas Segitiga', lv:'C4', tka:false, q:'Luas segitiga dengan sisi 13, 14, 15 adalah ...', o:['78','84','90','96'], a:1, e:'s = 21. L = √(21·8·7·6) = √7056 = 84.' },
+    { id:38, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan sisi 13, 14, 15. Jari-jari lingkaran dalamnya adalah ...', o:['2','3','4','5'], a:2, e:'s = 21, L = 84. r = L/s = 84/21 = 4.' },
+    { id:39, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan sisi 6, 8, 10. Jari-jari lingkaran luarnya adalah ...', o:['3','4','5','6'], a:2, e:'L = ½·6·8 = 24. R = (6·8·10)/(4·24) = 480/96 = 5.' },
+    { id:40, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan dua sisi 8 dan 10 membentuk sudut 150°. Luasnya adalah ...', o:['20','30','40','50'], a:0, e:'L = ½·8·10·sin150° = 40·½ = 20.' },
+    { id:41, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga sama sisi dengan panjang sisi 6. Jari-jari lingkaran dalamnya adalah ...', o:['√3','2√3','3√3','9√3'], a:0, e:'L = (√3/4)·36 = 9√3; s = 9. r = L/s = 9√3/9 = √3.' },
+    { id:42, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan sisi a = 10, b = 12, ∠C = 30°. Luasnya adalah ...', o:['24','30','36','60'], a:1, e:'L = ½·10·12·½ = 30.' },
+    { id:43, s:'Luas Segitiga', lv:'C4', tka:false, q:'Luas segitiga dengan sisi 5, 5, dan 6 adalah ...', o:['10','12','14','16'], a:1, e:'s = 8. L = √(8·3·3·2) = √144 = 12.' },
+    { id:44, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan luas 24, dua sisi a = 8 dan b = 12. Nilai sin C adalah ...', o:['1/4','1/3','1/2','√3/2'], a:2, e:'24 = ½·8·12·sinC = 48·sinC → sinC = ½.' },
+    { id:45, s:'Luas Segitiga', lv:'C4', tka:true, q:'Taman berbentuk segitiga dengan sisi 20 m, 21 m, 29 m akan ditanami rumput dengan biaya Rp50.000/m². Total biaya penanaman adalah ...', o:['Rp10.000.000','Rp10.500.000','Rp11.000.000','Rp11.500.000'], a:1, e:'s = 35. L = √(35·15·14·6) = √44100 = 210 m². Biaya = 210·50.000 = Rp10.500.000.' }
+  ],
+  bs: [
+    { id:46, s:'Polinomial', lv:'C4', tka:true, st:'Biaya produksi sebuah pabrik dinyatakan B(x) = x³ − 6x² + 15x (juta rupiah) untuk x unit. Pada produksi 5 unit, biaya produksi adalah Rp50 juta.', ans:true, e:'B(5) = 125 − 150 + 75 = 50 juta. Pernyataan BENAR.' },
+    { id:47, s:'Polinomial', lv:'C4', tka:false, st:'Derajat hasil bagi polinomial x⁵ + 1 oleh x² − 1 adalah 2.', ans:false, e:'Derajat hasil bagi = 5 − 2 = 3, bukan 2. SALAH.' },
+    { id:48, s:'Polinomial', lv:'C3', tka:false, st:'Karena x − 3 adalah faktor dari x³ − 27, maka sisa pembagian x³ − 27 oleh (x − 3) adalah 0.', ans:true, e:'P(3) = 27 − 27 = 0. BENAR.' },
+    { id:49, s:'Polino beimial', lv:'C4', tka:false, st:'Akar-akar persamaan x³ − 3x² + 3x − 1 = 0 semuanya berbeda.', ans:false, e:'x³ − 3x² + 3x − 1 = (x−1)³, akar tripel x=1. SALAH.' },
+    { id:50, s:'Polinomial', lv:'C4', tka:false, st:'Untuk polinomial ax³ + bx² + cx + d dengan akar x₁, x₂, x₃ berlaku x₁·x₂·x₃ = −d/a.', ans:true, e:'Sesuai teorema Vieta. BENAR.' },
+    { id:51, s:'Polinomial', lv:'C4', tka:false, st:'Jika P(2) = 5, maka sisa pembagian P(x) oleh (x − 2) adalah x + 5.', ans:false, e:'Sisa pembagian oleh (x−2) adalah konstanta P(2) = 5, bukan x + 5. SALAH.' },
+    { id:52, s:'Polinomial', lv:'C4', tka:false, st:'x² + x + 1 adalah faktor dari x³ − 1.', ans:true, e:'x³ − 1 = (x−1)(x²+x+1). BENAR.' },
+    { id:53, s:'Matriks', lv:'C4', tka:false, st:'Untuk sembarang matriks A dan B yang dapat dikalikan, berlaku (AB)ᵀ = BᵀAᵀ.', ans:true, e:'Sifat transpos perkalian matriks. BENAR.' },
+    { id:54, s:'Matriks', lv:'C3', tka:false, st:'Determinan matriks berordo 2×2 selalu bernilai positif.', ans:false, e:'Determinan bisa negatif, misal det[[1,2],[3,4]] = −2. SALAH.' },
+    { id:55, s:'Matriks', lv:'C4', tka:true, st:'Data penjualan 2 hari toko: [[4,2],[3,5]]. Jika harga barang A = Rp10.000 dan B = Rp5.000, maka pendapatan hari pertama = Rp50.000.', ans:true, e:'4·10.000 + 2·5.000 = 40.000 + 10.000 = 50.000. BENAR.' },
+    { id:56, s:'Matriks', lv:'C4', tka:false, st:'Untuk sembarang matriks persegi A dan B, berlaku (A + B)² = A² + 2AB + B².', ans:false, e:'Perkalian matriks tidak komutatif, AB ≠ BA. SALAH.' },
+    { id:57, s:'Matriks', lv:'C3', tka:false, st:'Invers matriks [[a,b],[c,d]] adalah 1/(ad−bc) · [[d,−b],[−c,a]] dengan ad−bc ≠ 0.', ans:true, e:'Rumus invers matriks 2×2. BENAR.' },
+    { id:58, s:'Matriks', lv:'C3', tka:false, st:'Determinan matriks [[1,2],[3,4]] adalah 2.', ans:false, e:'det = 1·4 − 2·3 = −2, bukan 2. SALAH.' },
+    { id:59, s:'Matriks', lv:'C3', tka:false, st:'Matriks identitas berordo 3×3 memiliki determinan 1.', ans:true, e:'det(I₃) = 1. BENAR.' },
+    { id:60, s:'Matriks', lv:'C4', tka:false, st:'Jika A·B = O (matriks nol), maka haruslah A = O atau B = O.', ans:false, e:'Ada pembagi nol: misal A = [[1,0],[0,0]], B = [[0,0],[1,0]] dengan AB = O tapi A,B ≠ O. SALAH.' },
+    { id:61, s:'Aturan Sinus–Cosinus', lv:'C3', tka:false, st:'Pada setiap segitiga ABC berlaku a/sin A = b/sin B = c/sin C = 2R dengan R jari-jari lingkaran luar.', ans:true, e:'Aturan sinus. BENAR.' },
+    { id:62, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, st:'Aturan cosinus menyatakan c² = a² + b² + 2ab·cos C.', ans:false, e:'Rumus benar: c² = a² + b² − 2ab·cos C (tanda minus). SALAH.' },
+    { id:63, s:'Aturan Sinus–Cosinus', lv:'C3', tka:false, st:'Jika sudut C = 90°, maka berlaku c² = a² + b².', ans:true, e:'Karena cos 90° = 0, aturan cosinus tereduksi menjadi teorema Pythagoras. BENAR.' },
+    { id:64, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, st:'Untuk setiap sudut A berlaku sin 2A = 2 sin A.', ans:false, e:'Rumus benar: sin 2A = 2 sin A·cos A. SALAH.' },
+    { id:65, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, st:'Rumus cos 2A = 1 − 2sin²A adalah identitas sudut ganda yang benar.', ans:true, e:'Identitas cos 2A = 1 − 2sin²A. BENAR.' },
+    { id:66, s:'Aturan Sinus–Cosinus', lv:'C4', tka:true, st:'Tangga sepanjang 5 m bersandar pada dinding dengan sudut 60° terhadap tanah. Tinggi yang dicapai tangga adalah 2,5 m.', ans:false, e:'Tinggi = 5·sin60° = 5·(√3/2) = (5√3)/2 ≈ 4,33 m. SALAH.' },
+    { id:67, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, st:'Jika pada segitiga ABC berlaku a² = b² + c², maka segitiga tersebut siku-siku di A.', ans:true, e:'Sudut di A = 90° (Pythagoras). BENAR.' },
+    { id:68, s:'Aturan Sinus–Cosinus', lv:'C3', tka:false, st:'Pada segitiga siku-siku, aturan sinus tidak dapat diterapkan.', ans:false, e:'Aturan sinus berlaku untuk semua segitiga, termasuk siku-siku. SALAH.' },
+    { id:69, s:'Luas Segitiga', lv:'C3', tka:false, st:'Luas segitiga ABC dapat dihitung dengan rumus L = ½·a·b·sin C.', ans:true, e:'Rumus luas standar. BENAR.' },
+    { id:70, s:'Luas Segitiga', lv:'C4', tka:false, st:'Rumus Heron: L = √(s(s−a)(s−b)(s−c)) dengan s = a + b + c.', ans:false, e:'s = (a+b+c)/2 (setengah keliling), bukan a+b+c. SALAH.' },
+    { id:71, s:'Luas Segitiga', lv:'C4', tka:false, st:'Jari-jari lingkaran dalam segitiga dapat dihitung dengan r = L/s.', ans:true, e:'Hubungan r, L, dan s. BENAR.' },
+    { id:72, s:'Luas Segitiga', lv:'C4', tka:false, st:'Jari-jari lingkaran luar segitiga dapat dihitung dengan R = L/(abc).', ans:false, e:'Rumus benar: R = abc/(4L). SALAH.' },
+    { id:73, s:'Luas Segitiga', lv:'C3', tka:false, st:'Luas segitiga sama sisi dengan panjang sisi a adalah (√3/4)·a².', ans:true, e:'Rumus luas segitiga sama sisi. BENAR.' },
+    { id:74, s:'Luas Segitiga', lv:'C4', tka:false, st:'Luas segitiga dengan panjang sisi 3, 4, dan 5 adalah 12.', ans:false, e:'s = 6; L = √(6·3·2·1) = √36 = 6. SALAH.' },
+    { id:75, s:'Luas Segitiga', lv:'C4', tka:false, st:'Jika ∠C = 90°, maka luas segitiga ABC = a·b.', ans:false, e:'Luas = ½·a·b (ada faktor ½). SALAH.' }
+  ],
+  esai: [
+    { id:76, s:'Polinomial', lv:'C5', tka:false, q:'Diketahui P(x) = x³ + ax² + bx + 6. Jika (x − 1) dan (x + 2) adalah faktor dari P(x), tentukan nilai a + b.', ans:'-7', accept:['-7'], e:'P(1)=0: 1+a+b+6=0 → a+b=−7. P(−2)=0: −8+4a−2b+6=0 → 2a−b=1. Dari a+b=−7 & 2a−b=1 diperoleh 3a=−6 → a=−2, b=−5. Jadi a+b = −7.' },
+    { id:77, s:'Polinomial', lv:'C4', tka:false, q:'Akar-akar persamaan x³ − 6x² + 11x − 6 = 0 adalah x₁, x₂, x₃. Tentukan nilai x₁² + x₂² + x₃².', ans:'14', accept:['14'], e:'(x₁+x₂+x₃)² − 2(x₁x₂+x₁x₃+x₂x₃) = 6² − 2(11) = 36 − 22 = 14.' },
+    { id:78, s:'Polinomial', lv:'C5', tka:false, q:'Polinomial P(x) dibagi (x − 1) bersisa 3 dan dibagi (x − 2) bersisa 5. Sisa pembagian P(x) oleh x² − 3x + 2 adalah ax + b. Tentukan nilai a + b.', ans:'3', accept:['3'], e:'x²−3x+2 = (x−1)(x−2). Sisa ax+b: a+b=3 dan 2a+b=5. Selisih: a=2, b=1. Jadi a+b = 3.' },
+    { id:79, s:'Polinomial', lv:'C4', tka:true, q:'Pabrik memproduksi x unit barang dengan biaya B(x) = x³ − 6x² + 11x − 6 (juta rupiah). Manajer menemukan bahwa B(3) = 0 (titik efisiensi khusus). Hitung nilai B(4) dalam juta rupiah.', ans:'6', accept:['6'], e:'B(4) = 64 − 96 + 44 − 6 = 6 (juta rupiah).' },
+    { id:80, s:'Matriks', lv:'C4', tka:false, q:'Diketahui A = [[2,3],[4,5]]. Tentukan nilai det(A⁻¹).', ans:'-1/2', accept:['-1/2','-0.5'], e:'det(A) = 2·5 − 3·4 = −2. Sifat: det(A⁻¹) = 1/det(A) = 1/(−2) = −1/2.' },
+    { id:81, s:'Matriks', lv:'C5', tka:false, q:'Diketahui A = [[1,2],[3,4]]. Tentukan determinan dari matriks M = A² − 5A + 2I.', ans:'16', accept:['16'], e:'A² = [[7,10],[15,22]], 5A = [[5,10],[15,20]], 2I = [[2,0],[0,2]]. M = [[4,0],[0,4]]. det(M) = 16.' },
+    { id:82, s:'Matriks', lv:'C4', tka:true, q:'Penjualan Toko selama 2 minggu: minggu 1 terjual 5 kue & 3 roti, minggu 2 terjual 2 kue & 4 roti. Matriks penjualan = [[5,3],[2,4]]. Harga kue = Rp8.000, roti = Rp5.000. Tentukan pendapatan minggu ke-2 dalam ribuan rupiah.', ans:'36', accept:['36'], e:'Pendapatan minggu 2 = [2,4]·[[8],[5]] = 2·8 + 4·5 = 16 + 20 = 36 (ribu rupiah).' },
+    { id:83, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Segitiga dengan sisi a = 8, b = 5, dan ∠C = 60°. Tentukan panjang sisi c.', ans:'7', accept:['7'], e:'c² = 8² + 5² − 2·8·5·cos60° = 64 + 25 − 40 = 49 → c = 7.' },
+    { id:84, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Segitiga dengan panjang sisi 5, 7, dan 8. Tentukan nilai cos A (A = sudut di hadapan sisi 5).', ans:'11/14', accept:['11/14'], e:'cos A = (7² + 8² − 5²)/(2·7·8) = (49+64−25)/112 = 88/112 = 11/14.' },
+    { id:85, s:'Aturan Sinus–Cosinus', lv:'C4', tka:false, q:'Segitiga ABC dengan a = 4, ∠A = 30°, dan ∠B = 60°. Tentukan panjang sisi c.', ans:'8', accept:['8'], e:'∠C = 180° − 30° − 60° = 90°. c/sin90° = 4/sin30° → c = 4/(½) = 8.' },
+    { id:86, s:'Aturan Sinus–Cosinus', lv:'C5', tka:true, q:'Kapal P berlayar 7 km ke arah utara. Kapal Q berlayar 8 km dari pelabuhan yang sama dengan arah 120°. Tentukan jarak kedua kapal (km).', ans:'13', accept:['13'], e:'Sudut antara keduanya 120°. d² = 7² + 8² − 2·7·8·cos120° = 49 + 64 + 56 = 169 → d = 13 km.' },
+    { id:87, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan panjang sisi 6, 8, dan 10. Tentukan luasnya (satuan luas).', ans:'24', accept:['24'], e:'s = (6+8+10)/2 = 12. L = √(12·6·4·2) = √576 = 24.' },
+    { id:88, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan panjang sisi 6, 8, dan 10. Tentukan jari-jari lingkaran dalamnya.', ans:'2', accept:['2'], e:'L = 24, s = 12. r = L/s = 24/12 = 2.' },
+    { id:89, s:'Luas Segitiga', lv:'C4', tka:false, q:'Segitiga dengan panjang sisi 10, 24, dan 26. Tentukan jari-jari lingkaran luarnya.', ans:'13', accept:['13'], e:'Segitiga siku-siku (10²+24²=26²). L = ½·10·24 = 120. R = (10·24·26)/(4·120) = 6240/480 = 13.' },
+    { id:90, s:'Luas Segitiga', lv:'C5', tka:true, q:'Taman segitiga dengan sisi 50 m, 50 m, dan 60 m ditanami rumput berbiaya Rp40.000/m². Tentukan total biaya penanaman dalam juta rupiah (tulis angkanya saja, contoh: 48).', ans:'48', accept:['48'], e:'s = (50+50+60)/2 = 80. L = √(80·30·30·20) = √1.440.000 = 1.200 m². Biaya = 1.200·40.000 = 48.000.000 → 48 juta rupiah.' }
+  ]
+};
+
+const STORAGE_KEY = 'soal_mat_lanjut_kelas11_v1';
+let state = { pg:{}, bs:{}, esai:{} };
+
+// ---- localStorage ----
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = Object.assign({pg:{},bs:{},esai:{}}, JSON.parse(raw));
+  } catch(e){}
+}
+
+// ---- Render ----
+function subjectBadge(s){ return `<span class="badge badge-subject">${s}</span>`; }
+function levelBadge(lv){ return `<span class="badge badge-level">${lv}</span>`; }
+function tkaBadge(t){ return t ? '<span class="badge badge-tka">TKA</span>' : ''; }
+
+function renderPG() {
+  document.getElementById('pg-list').innerHTML = questions.pg.map((q,i)=>{
+    const sel = state.pg[q.id];
+    const opts = q.o.map((opt,j)=>{
+      let cls = 'option';
+      if (sel === j) cls += ' selected';
+      return `<button class="${cls}" data-qid="${q.id}" data-opt="${j}" onclick="selectPG(${q.id},${j})" aria-label="Opsi ${'ABCD'[j]}"><span class="opt-label">${'ABCD'[j]}.</span><span>${opt}</span></button>`;
+    }).join('');
+    return `<div class="card${q.tka?' tka':''}" id="card-pg-${q.id}">
+      <div class="q-header"><span class="q-num">${i+1}.</span>${tkaBadge(q.tka)}${levelBadge(q.lv)}${subjectBadge(q.s)}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" role="radiogroup">${opts}</div>
+      <div class="explain" id="exp-pg-${q.id}"><strong>Pembahasan:</strong> ${q.e}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderBS() {
+  document.getElementById('bs-list').innerHTML = questions.bs.map((q,i)=>{
+    const sel = state.bs[q.id];
+    const tCls = 'bs-btn' + (sel === true ? ' selected' : '');
+    const fCls = 'bs-btn' + (sel === false ? ' selected' : '');
+    return `<div class="card${q.tka?' tka':''}" id="card-bs-${q.id}">
+      <div class="q-header"><span class="q-num">${i+46}.</span>${tkaBadge(q.tka)}${levelBadge(q.lv)}${subjectBadge(q.s)}</div>
+      <div class="q-text">${q.st}</div>
+      <div class="bs-buttons">
+        <button class="${tCls}" data-qid="${q.id}" data-ans="true" onclick="selectBS(${q.id},true)">Benar</button>
+        <button class="${fCls}" data-qid="${q.id}" data-ans="false" onclick="selectBS(${q.id},false)">Salah</button>
+      </div>
+      <div class="explain" id="exp-bs-${q.id}"><strong>Pembahasan:</strong> ${q.e}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderEsai() {
+  document.getElementById('esai-list').innerHTML = questions.esai.map((q,i)=>{
+    const val = (state.esai[q.id] || '').replace(/</g,'&lt;');
+    return `<div class="card${q.tka?' tka':''}" id="card-esai-${q.id}">
+      <div class="q-header"><span class="q-num">${i+76}.</span>${tkaBadge(q.tka)}${levelBadge(q.lv)}${subjectBadge(q.s)}</div>
+      <div class="q-text">${q.q}</div>
+      <textarea data-qid="${q.id}" placeholder="Tulis jawaban akhir (angka/pecahan sederhana) di sini..." oninput="updateEsai(${q.id},this.value)" aria-label="Jawaban esai nomor ${i+76}">${val}</textarea>
+      <div class="explain" id="exp-esai-${q.id}"><strong>Pembahasan:</strong> ${q.e}<br><em>Jawaban resmi: ${q.ans}</em></div>
+    </div>`;
+  }).join('');
+}
+
+// ---- Handlers ----
+function selectPG(id, opt) {
+  state.pg[id] = opt;
+  saveState(); renderPG(); updateProgress();
+}
+function selectBS(id, val) {
+  state.bs[id] = val;
+  saveState(); renderBS(); updateProgress();
+}
+function updateEsai(id, val) {
+  state.esai[id] = val;
+  saveState(); updateProgress();
+}
+function updateProgress() {
+  const answeredPG = Object.keys(state.pg).length;
+  const answeredBS = Object.keys(state.bs).length;
+  const answeredEsai = Object.keys(state.esai).filter(k => (state.esai[k]||'').trim().length>0).length;
+  const total = answeredPG + answeredBS + answeredEsai;
+  document.getElementById('progress-text').textContent = `Terjawab: ${total} / 90`;
+  document.getElementById('progress-fill').style.width = (total/90*100) + '%';
+}
+
+// ---- Check Answers ----
+function normTxt(t){ return (t||'').replace(/\s+/g,'').toLowerCase(); }
+
+function checkEsaiText(text, q) {
+  const n = normTxt(text);
+  const forms = q.accept || [q.ans];
+  for (const f of forms) {
+    const fn = normTxt(f);
+    if (/^-?\d+$/.test(fn)) {
+      // integer: gunakan word boundary
+      const esc = fn.replace('-','\\-');
+      const re = new RegExp('(^|[^0-9])'+esc+'($|[^0-9])');
+      if (re.test(n)) return true;
+    } else {
+      if (n.includes(fn)) return true;
+    }
+  }
+  return false;
+}
+
+function checkAnswers() {
+  let pgScore = 0, bsScore = 0, esaiScore = 0;
+  // PG
+  questions.pg.forEach(q => {
+    const card = document.getElementById('card-pg-'+q.id);
+    card.querySelectorAll('.option').forEach((b,j) => {
+      b.classList.remove('correct','wrong');
+      if (j === q.a) b.classList.add('correct');
+      if (state.pg[q.id] === j && j !== q.a) b.classList.add('wrong');
+    });
+    if (state.pg[q.id] === q.a) pgScore++;
+  });
+  // B/S
+  questions.bs.forEach(q => {
+    const card = document.getElementById('card-bs-'+q.id);
+    card.querySelectorAll('.bs-btn').forEach(b => {
+      b.classList.remove('correct','wrong');
+      const isTrue = b.getAttribute('data-ans') === 'true';
+      if (isTrue === q.ans) b.classList.add('correct');
+      if (state.bs[q.id] === isTrue && isTrue !== q.ans) b.classList.add('wrong');
+    });
+    if (state.bs[q.id] === q.ans) bsScore += 0.5;
+  });
+  // Esai
+  questions.esai.forEach(q => {
+    if (checkEsaiText(state.esai[q.id] || '', q)) esaiScore += 2;
+  });
+  const total = pgScore + bsScore + esaiScore;
+  const normalized = (total / 90 * 100).toFixed(1);
+  const sb = document.getElementById('scoreboard');
+  sb.classList.add('show');
+  sb.innerHTML = `<h2>📊 Hasil Pengecekan</h2>
+    <p style="font-size:.9rem;opacity:.95">Skor dinormalisasi ke skala 100</p>
+    <div class="grid">
+      <div class="score-item"><div class="label">Pilihan Ganda</div><div class="val">${pgScore} / 45</div></div>
+      <div class="score-item"><div class="label">Benar/Salah</div><div class="val">${bsScore} / 15</div></div>
+      <div class="score-item"><div class="label">Esai</div><div class="val">${esaiScore} / 30</div></div>
+      <div class="score-item"><div class="label">Total</div><div class="val">${total} / 90</div></div>
+      <div class="score-item"><div class="label">Nilai Akhir</div><div class="val">${normalized}</div></div>
+    </div>`;
+  sb.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---- Toggle Pembahasan ----
+let expShown = false;
+function toggleExplanations() {
+  expShown = !expShown;
+  document.querySelectorAll('.explain').forEach(el => {
+    el.classList.toggle('show', expShown);
+  });
+  const btn = document.querySelectorAll('#controls button')[1];
+  btn.textContent = expShown ? '🙈 Sembunyikan Pembahasan' : '💡 Tampilkan Pembahasan';
+}
+
+// ---- Reset ----
+function resetAll() {
+  if (!confirm('Yakin ingin menghapus semua jawaban?')) return;
+  state = { pg:{}, bs:{}, esai:{} };
+  saveState();
+  renderPG(); renderBS(); renderEsai(); updateProgress();
+  document.getElementById('scoreboard').classList.remove('show');
+  expShown = false;
+  document.querySelectorAll('.explain').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('#controls button')[1].textContent = '💡 Tampilkan Pembahasan';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ---- Tabs ----
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ---- Init ----
+loadState();
+renderPG(); renderBS(); renderEsai(); updateProgress();
+</script>
+</body>
+</html>
